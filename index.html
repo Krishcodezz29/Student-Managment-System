@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CodeInstitute — Student Management</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-icon"><i class="fa-solid fa-code"></i></span>
+      <span class="brand-name">CodeInstitute</span>
+    </div>
+    <nav class="nav">
+      <a href="#" class="nav-item active"><i class="fa-solid fa-users"></i> Students</a>
+      <a href="#" class="nav-item"><i class="fa-solid fa-chalkboard-teacher"></i> Courses</a>
+      <a href="#" class="nav-item"><i class="fa-solid fa-indian-rupee-sign"></i> Fees</a>
+      <a href="#" class="nav-item"><i class="fa-solid fa-chart-bar"></i> Reports</a>
+      <a href="#" class="nav-item"><i class="fa-solid fa-gear"></i> Settings</a>
+    </nav>
+    <div class="sidebar-footer">
+      <img src="https://ui-avatars.com/api/?name=Admin&background=6366f1&color=fff" alt="Admin"/>
+      <div>
+        <p class="admin-name">Admin</p>
+        <p class="admin-role">Institute Manager</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main">
+
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div>
+        <h1 class="page-title">Student Management</h1>
+        <p class="page-sub">Manage enrollments, records & fees</p>
+      </div>
+      <button class="btn-primary" onclick="openModal()">
+        <i class="fa-solid fa-plus"></i> Add Student
+      </button>
+    </header>
+
+    <!-- Stats -->
+    <section class="stats">
+      <div class="stat-card">
+        <div class="stat-icon purple"><i class="fa-solid fa-users"></i></div>
+        <div>
+          <p class="stat-label">Total Students</p>
+          <h2 class="stat-value" id="statTotal">0</h2>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon blue"><i class="fa-brands fa-java"></i></div>
+        <div>
+          <p class="stat-label">Java Enrolled</p>
+          <h2 class="stat-value" id="statJava">0</h2>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon green"><i class="fa-solid fa-terminal"></i></div>
+        <div>
+          <p class="stat-label">C / C++ Enrolled</p>
+          <h2 class="stat-value" id="statC">0</h2>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon orange"><i class="fa-solid fa-indian-rupee-sign"></i></div>
+        <div>
+          <p class="stat-label">Total Fees Collected</p>
+          <h2 class="stat-value" id="statFees">₹0</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search & Filter -->
+    <div class="toolbar">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="searchInput" placeholder="Search by name, roll no, course…" oninput="renderTable()"/>
+      </div>
+      <select id="filterCourse" onchange="renderTable()">
+        <option value="">All Courses</option>
+        <option value="C">C</option>
+        <option value="C++">C++</option>
+        <option value="Java">Java</option>
+        <option value="C & C++">C & C++</option>
+        <option value="C++ & Java">C++ & Java</option>
+        <option value="All Courses">All Courses</option>
+      </select>
+    </div>
+
+    <!-- Table -->
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Student</th>
+            <th>Roll No</th>
+            <th>Exam Roll</th>
+            <th>Reg. No</th>
+            <th>Course</th>
+            <th>Duration</th>
+            <th>Session</th>
+            <th>Fees</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="studentTableBody">
+          <tr class="empty-row">
+            <td colspan="10"><i class="fa-solid fa-inbox"></i><br/>No students yet. Add one!</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+    <div class="modal" id="modal">
+      <div class="modal-header">
+
+        <h2 id="modalTitle">Add New Student</h2>
+        
+        <button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="studentForm" onsubmit="handleSubmit(event)">
+        <input type="hidden" id="editIndex" value="-1"/>
+
+        <div class="form-grid">
+          <div class="form-group full">
+            <label>Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Ravi Kumar" required/>
+          </div>
+
+          <div class="form-group">
+            <label>Date of Birth</label>
+            <input type="date" id="dob" required/>
+          </div>
+
+          <div class="form-group">
+            <label>Roll No</label>
+            <input type="text" id="rollNo" placeholder="e.g. CI-2025-01" required/>
+          </div>
+
+          <div class="form-group">
+            <label>Exam Roll No</label>
+            <input type="text" id="examRollNo" placeholder="e.g. EX-2025-01" required/>
+          </div>
+
+          <div class="form-group">
+            <label>Registration No</label>
+            <input type="text" id="registration" placeholder="e.g. REG-001" required/>
+          </div>
+
+          <div class="form-group">
+            <label>Course</label>
+            <select id="course" required>
+              <option value="">Select Course</option>
+              <option value="C">C</option>
+              <option value="C++">C++</option>
+              <option value="Java">Java</option>
+              <option value="C & C++">C & C++</option>
+              <option value="C++ & Java">C++ & Java</option>
+              <option value="All Courses">All Courses (C, C++, Java)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Course Duration</label>
+            <select id="courseDuration" required>
+              <option value="">Select Duration</option>
+              <option value="1 Month">1 Month</option>
+              <option value="2 Months">2 Months</option>
+              <option value="3 Months">3 Months</option>
+              <option value="6 Months">6 Months</option>
+              <option value="1 Year">1 Year</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Session</label>
+            <input type="text" id="session" placeholder="e.g. 2025–26" required/>
+          </div>
+
+          <div class="form-group">
+            <label>Fees (₹)</label>
+            <input type="number" id="fees" placeholder="e.g. 5000" min="0" required/>
+          </div>
+
+          <div class="form-group full">
+            <label>Address</label>
+            <textarea id="address" placeholder="Full address…" rows="2" required></textarea>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal()">Cancel</button>
+          <button type="submit" class="btn-primary" id="submitBtn">
+            <i class="fa-solid fa-floppy-disk"></i> Save Student
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
